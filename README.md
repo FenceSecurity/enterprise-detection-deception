@@ -137,3 +137,7 @@ The Terraform module manages zero rules by default. It accepts **tenant-validate
 A useful recording shows: a passing fixture run; the mutation regression catching an overly broad rule; the generated evidence; a Windows `-WhatIf` preview; and, after your lab setup, one live event followed by a Rapid7 alert. Keep live hostnames, identities, paths, tenant details and alert payloads out of public demonstrations.
 
 This project is authored for the [FenceSecurity](https://github.com/FenceSecurity) security engineering portfolio. Results describe this lab; they do not claim production deployment or organization-wide ATT&CK coverage.
+
+## 2027 development roadmap
+
+Follow the [project-specific 2027 roadmap](docs/roadmap-2027.md) for the planned milestones and selected daily tasks. The [central portfolio plan](https://github.com/FenceSecurity/FenceSecurity/tree/main/roadmap/2027) holds the complete calendar and evidence-linked progress tracker. Planned work is separate from the implementation and validation results above.
