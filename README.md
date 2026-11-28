@@ -4,18 +4,20 @@
 
 This security engineering lab turns decoy files into a controlled detection workflow: approve a host, preview placement, install inert decoys, verify telemetry, and investigate an access alert. It is designed for a small Windows security team using Rapid7, with a fully offline demonstration that requires no SIEM license.
 
-**Status:** functional offline lab; Windows deployment scripts and Rapid7 integration are prepared for environment-specific validation. No enterprise rollout has been performed. See [validation evidence](docs/validation.md).
+**Status:** the offline detection lab, Windows file lifecycle, and Rapid7 Terraform module validation have passed in GitHub Actions. Live audit collection and SIEM integration still require environment-specific validation. No enterprise rollout has been performed. See [validation evidence](docs/validation.md).
 
 ## What is implemented
 
 | Component | What you can run | Verification boundary |
 |---|---|---|
 | Detection lab | Four Sigma rules, 30 labeled synthetic scenarios, exact match-set assertions, JSON/Markdown evidence | 120 offline rule/event comparisons; 18 regression tests passed |
-| Windows placement | Approved local-host inventory, preview-first installation, content verification, ownership-checked rollback | Four PowerShell files parsed using PowerShell 7.7.0 on Linux; Windows smoke test supplied |
+| Windows placement | Approved local-host inventory, preview-first installation, content verification, ownership-checked rollback | Lifecycle smoke test passed on a hosted Windows Server 2025 runner; audit collection and effective ACL validation remain separate |
 | Event normalization | Raw Windows Event XML to explicit source context and named fields | 4663 and 1102 XML regression tests passed |
-| Rapid7 as code | Provider-pinned Terraform module with an explicit enable flag and positive/negative provider testcases | Format and provider initialization checked; no tenant plan/apply |
-| Engineering workflow | CI tests, isolated Windows filesystem smoke test, Terraform validation, dependency updates | Workflows supplied; remote run status must be checked in GitHub |
+| Rapid7 as code | Provider-pinned Terraform module with an explicit enable flag and positive/negative provider testcases | Hosted format, initialization and Terraform validation passed; no tenant plan/apply |
+| Engineering workflow | CI tests, isolated Windows filesystem smoke test, Terraform validation, dependency updates | Hosted Detection CI passed for the linked commit; check the current branch's runs after changes |
 | Security design | Threat model, ATT&CK mapping, audit prerequisites, rollout/rollback and incident runbooks | Documented design and operator acceptance criteria |
+
+The [passing Detection CI run](https://github.com/FenceSecurity/enterprise-detection-deception/actions/runs/46103607125) verified commit [`37b8518`](https://github.com/FenceSecurity/enterprise-detection-deception/commit/37b8518008e0715e17706de0a351bd2d369bacb4). The first Windows run exposed a null-string compatibility issue in atomic manifest replacement; the fix and explicit installed/removed-state assertions passed in the follow-up run. These results cover the disposable test environment, not enterprise telemetry or alert delivery.
 
 ## Architecture
 
