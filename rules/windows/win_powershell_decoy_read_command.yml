@@ -1,0 +1,41 @@
+title: PowerShell Script Block Referencing a Lab Decoy Read
+id: 'aa9564db-9c99-4ff2-a07e-75eab32a715a'
+status: experimental
+description: >-
+    Detects a script block containing both a direct read primitive and an exact
+    synthetic decoy filename. This heuristic detects script text, not successful
+    execution or data access. It does not decode obfuscation, resolve aliases,
+    or reassemble multipart 4104 events.
+references:
+    - 'https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_logging?view=powershell-5.1'
+    - 'https://attack.mitre.org/techniques/T1059/001/'
+author: FenceSecurity
+date: '2026-11-27'
+tags:
+    - attack.execution
+    - attack.t1059.001
+    - attack.credential_access
+    - attack.t1552.001
+logsource:
+    product: windows
+    service: powershell
+detection:
+    selection_event:
+        EventID: 4104
+    selection_name:
+        ScriptBlockText|contains:
+            - 'decoy-credentials.txt'
+            - 'decoy-recovery-codes.txt'
+    selection_read:
+        ScriptBlockText|contains:
+            - 'Get-Content'
+            - 'ReadAllText('
+            - 'ReadAllBytes('
+    condition: selection_event and selection_name and selection_read
+fields:
+    - Computer
+    - ScriptBlockId
+    - ScriptBlockText
+falsepositives:
+    - Training scripts, approved validation, or documentation strings mentioning a decoy read.
+level: medium

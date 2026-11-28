@@ -1,0 +1,37 @@
+title: Access Check Against a Registered Lab Decoy Share File
+id: 'c07ace24-4b81-49bf-954d-e17c47c61327'
+status: experimental
+description: >-
+    Detects a 5145 access check for either synthetic decoy on the SecurityLab
+    share. An access check does not by itself prove that file contents were read.
+    Adapt the exact share and relative names to a private approved inventory.
+references:
+    - 'https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-5145'
+    - 'https://docs.rapid7.com/insightidr/honey-files/'
+author: FenceSecurity
+date: '2026-11-27'
+tags:
+    - attack.credential_access
+    - attack.t1552.001
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 5145
+        ShareName|endswith: '\SecurityLab'
+        RelativeTargetName:
+            - 'decoy-credentials.txt'
+            - 'decoy-recovery-codes.txt'
+    condition: selection
+fields:
+    - Computer
+    - SubjectUserName
+    - SubjectLogonId
+    - IpAddress
+    - ShareName
+    - RelativeTargetName
+    - AccessMask
+falsepositives:
+    - Approved validation exercises, backup readers, antivirus, indexing or inventory tools.
+level: high

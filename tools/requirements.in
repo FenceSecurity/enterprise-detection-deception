@@ -1,0 +1,3 @@
+# CI validation dependencies. Compile to the recognized, hash-locked requirements.txt.
+-r ../requirements.txt
+pySigma==2.1.2

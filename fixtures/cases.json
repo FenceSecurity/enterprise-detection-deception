@@ -1,0 +1,523 @@
+{
+  "data_classification": "synthetic",
+  "description": "Hand-authored event fields; never captured from a user or enterprise host. RFC 5737 IP and example.test domain.",
+  "cases": [
+    {
+      "id": "share-decoy-access",
+      "event": {
+        "_source": {
+          "product": "windows",
+          "service": "security"
+        },
+        "EventID": 5145,
+        "Computer": "LAB-FILE01.example.test",
+        "SubjectUserName": "lab-reader",
+        "SubjectLogonId": "0x123456",
+        "IpAddress": "192.0.2.20",
+        "ShareName": "\\\\*\\SecurityLab",
+        "RelativeTargetName": "decoy-credentials.txt",
+        "AccessMask": "0x100081",
+        "AccessList": "%%1541 %%4416 %%4423"
+      },
+      "expected_rule_ids": [
+        "c07ace24-4b81-49bf-954d-e17c47c61327"
+      ]
+    },
+    {
+      "id": "share-second-decoy",
+      "event": {
+        "_source": {
+          "product": "windows",
+          "service": "security"
+        },
+        "EventID": 5145,
+        "Computer": "LAB-FILE01.example.test",
+        "SubjectUserName": "lab-reader",
+        "SubjectLogonId": "0x123456",
+        "IpAddress": "192.0.2.20",
+        "ShareName": "\\\\*\\SecurityLab",
+        "RelativeTargetName": "decoy-recovery-codes.txt",
+        "AccessMask": "0x100081",
+        "AccessList": "%%1541 %%4416 %%4423"
+      },
+      "expected_rule_ids": [
+        "c07ace24-4b81-49bf-954d-e17c47c61327"
+      ]
+    },
+    {
+      "id": "share-mixed-case",
+      "event": {
+        "_source": {
+          "product": "windows",
+          "service": "security"
+        },
+        "EventID": 5145,
+        "Computer": "LAB-FILE01.example.test",
+        "SubjectUserName": "lab-reader",
+        "SubjectLogonId": "0x123456",
+        "IpAddress": "192.0.2.20",
+        "ShareName": "\\\\*\\SECURITYLAB",
+        "RelativeTargetName": "DECOY-CREDENTIALS.TXT",
+        "AccessMask": "0x100081",
+        "AccessList": "%%1541 %%4416 %%4423"
+      },
+      "expected_rule_ids": [
+        "c07ace24-4b81-49bf-954d-e17c47c61327"
+      ]
+    },
+    {
+      "id": "share-unrelated-file",
+      "event": {
+        "_source": {
+          "product": "windows",
+          "service": "security"
+        },
+        "EventID": 5145,
+        "Computer": "LAB-FILE01.example.test",
+        "SubjectUserName": "lab-reader",
+        "SubjectLogonId": "0x123456",
+        "IpAddress": "192.0.2.20",
+        "ShareName": "\\\\*\\SecurityLab",
+        "RelativeTargetName": "quarterly-report.txt",
+        "AccessMask": "0x100081",
+        "AccessList": "%%1541 %%4416 %%4423"
+      },
+      "expected_rule_ids": []
+    },
+    {
+      "id": "share-same-name-other-share",
+      "event": {
+        "_source": {
+          "product": "windows",
+          "service": "security"
+        },
+        "EventID": 5145,
+        "Computer": "LAB-FILE01.example.test",
+        "SubjectUserName": "lab-reader",
+        "SubjectLogonId": "0x123456",
+        "IpAddress": "192.0.2.20",
+        "ShareName": "\\\\*\\Documents",
+        "RelativeTargetName": "decoy-credentials.txt",
+        "AccessMask": "0x100081",
+        "AccessList": "%%1541 %%4416 %%4423"
+      },
+      "expected_rule_ids": []
+    },
+    {
+      "id": "share-hidden-share",
+      "event": {
+        "_source": {
+          "product": "windows",
+          "service": "security"
+        },
+        "EventID": 5145,
+        "Computer": "LAB-FILE01.example.test",
+        "SubjectUserName": "lab-reader",
+        "SubjectLogonId": "0x123456",
+        "IpAddress": "192.0.2.20",
+        "ShareName": "\\\\*\\SecurityLab$",
+        "RelativeTargetName": "decoy-credentials.txt",
+        "AccessMask": "0x100081",
+        "AccessList": "%%1541 %%4416 %%4423"
+      },
+      "expected_rule_ids": []
+    },
+    {
+      "id": "share-decoy-name-substring",
+      "event": {
+        "_source": {
+          "product": "windows",
+          "service": "security"
+        },
+        "EventID": 5145,
+        "Computer": "LAB-FILE01.example.test",
+        "SubjectUserName": "lab-reader",
+        "SubjectLogonId": "0x123456",
+        "IpAddress": "192.0.2.20",
+        "ShareName": "\\\\*\\SecurityLab",
+        "RelativeTargetName": "decoy-credentials.txt.backup",
+        "AccessMask": "0x100081",
+        "AccessList": "%%1541 %%4416 %%4423"
+      },
+      "expected_rule_ids": []
+    },
+    {
+      "id": "share-wrong-event-type",
+      "event": {
+        "_source": {
+          "product": "windows",
+          "service": "security"
+        },
+        "EventID": 5140,
+        "Computer": "LAB-FILE01.example.test",
+        "SubjectUserName": "lab-reader",
+        "SubjectLogonId": "0x123456",
+        "IpAddress": "192.0.2.20",
+        "ShareName": "\\\\*\\SecurityLab",
+        "RelativeTargetName": "decoy-credentials.txt",
+        "AccessMask": "0x100081",
+        "AccessList": "%%1541 %%4416 %%4423"
+      },
+      "expected_rule_ids": []
+    },
+    {
+      "id": "share-wrong-source",
+      "event": {
+        "_source": {
+          "product": "linux",
+          "service": "security"
+        },
+        "EventID": 5145,
+        "Computer": "LAB-FILE01.example.test",
+        "SubjectUserName": "lab-reader",
+        "SubjectLogonId": "0x123456",
+        "IpAddress": "192.0.2.20",
+        "ShareName": "\\\\*\\SecurityLab",
+        "RelativeTargetName": "decoy-credentials.txt",
+        "AccessMask": "0x100081",
+        "AccessList": "%%1541 %%4416 %%4423"
+      },
+      "expected_rule_ids": []
+    },
+    {
+      "id": "share-attribute-only-is-still-access-check",
+      "event": {
+        "_source": {
+          "product": "windows",
+          "service": "security"
+        },
+        "EventID": 5145,
+        "Computer": "LAB-FILE01.example.test",
+        "SubjectUserName": "lab-reader",
+        "SubjectLogonId": "0x123456",
+        "IpAddress": "192.0.2.20",
+        "ShareName": "\\\\*\\SecurityLab",
+        "RelativeTargetName": "decoy-credentials.txt",
+        "AccessMask": "0x80",
+        "AccessList": "%%4423"
+      },
+      "expected_rule_ids": [
+        "c07ace24-4b81-49bf-954d-e17c47c61327"
+      ]
+    },
+    {
+      "id": "share-nested-decoy-not-in-inventory",
+      "event": {
+        "_source": {
+          "product": "windows",
+          "service": "security"
+        },
+        "EventID": 5145,
+        "Computer": "LAB-FILE01.example.test",
+        "SubjectUserName": "lab-reader",
+        "SubjectLogonId": "0x123456",
+        "IpAddress": "192.0.2.20",
+        "ShareName": "\\\\*\\SecurityLab",
+        "RelativeTargetName": "archive\\decoy-credentials.txt",
+        "AccessMask": "0x100081",
+        "AccessList": "%%1541 %%4416 %%4423"
+      },
+      "expected_rule_ids": []
+    },
+    {
+      "id": "local-read-data",
+      "event": {
+        "_source": {
+          "product": "windows",
+          "service": "security"
+        },
+        "EventID": 4663,
+        "Computer": "LAB-FILE01.example.test",
+        "SubjectUserName": "lab-reader",
+        "ObjectType": "File",
+        "ObjectName": "C:\\SecurityLab\\Decoys\\decoy-credentials.txt",
+        "ProcessName": "C:\\Windows\\System32\\notepad.exe",
+        "AccessMask": "0x1",
+        "AccessList": "%%4416"
+      },
+      "expected_rule_ids": [
+        "119cf6b0-5069-48ac-a8d5-1dc32a9ada1c"
+      ]
+    },
+    {
+      "id": "local-compound-read-mask",
+      "event": {
+        "_source": {
+          "product": "windows",
+          "service": "security"
+        },
+        "EventID": 4663,
+        "Computer": "LAB-FILE01.example.test",
+        "SubjectUserName": "lab-reader",
+        "ObjectType": "File",
+        "ObjectName": "C:\\SecurityLab\\Decoys\\decoy-credentials.txt",
+        "ProcessName": "C:\\Windows\\System32\\notepad.exe",
+        "AccessMask": "0x100081",
+        "AccessList": "%%1541 %%4416 %%4423"
+      },
+      "expected_rule_ids": [
+        "119cf6b0-5069-48ac-a8d5-1dc32a9ada1c"
+      ]
+    },
+    {
+      "id": "local-write-only",
+      "event": {
+        "_source": {
+          "product": "windows",
+          "service": "security"
+        },
+        "EventID": 4663,
+        "Computer": "LAB-FILE01.example.test",
+        "SubjectUserName": "lab-reader",
+        "ObjectType": "File",
+        "ObjectName": "C:\\SecurityLab\\Decoys\\decoy-credentials.txt",
+        "ProcessName": "C:\\Windows\\System32\\notepad.exe",
+        "AccessMask": "0x2",
+        "AccessList": "%%4417"
+      },
+      "expected_rule_ids": []
+    },
+    {
+      "id": "local-attribute-only",
+      "event": {
+        "_source": {
+          "product": "windows",
+          "service": "security"
+        },
+        "EventID": 4663,
+        "Computer": "LAB-FILE01.example.test",
+        "SubjectUserName": "lab-reader",
+        "ObjectType": "File",
+        "ObjectName": "C:\\SecurityLab\\Decoys\\decoy-credentials.txt",
+        "ProcessName": "C:\\Windows\\System32\\notepad.exe",
+        "AccessMask": "0x80",
+        "AccessList": "%%4423"
+      },
+      "expected_rule_ids": []
+    },
+    {
+      "id": "local-unrelated-file",
+      "event": {
+        "_source": {
+          "product": "windows",
+          "service": "security"
+        },
+        "EventID": 4663,
+        "Computer": "LAB-FILE01.example.test",
+        "SubjectUserName": "lab-reader",
+        "ObjectType": "File",
+        "ObjectName": "C:\\SecurityLab\\Decoys\\notes.txt",
+        "ProcessName": "C:\\Windows\\System32\\notepad.exe",
+        "AccessMask": "0x1",
+        "AccessList": "%%4416"
+      },
+      "expected_rule_ids": []
+    },
+    {
+      "id": "local-key-is-not-file",
+      "event": {
+        "_source": {
+          "product": "windows",
+          "service": "security"
+        },
+        "EventID": 4663,
+        "Computer": "LAB-FILE01.example.test",
+        "SubjectUserName": "lab-reader",
+        "ObjectType": "Key",
+        "ObjectName": "C:\\SecurityLab\\Decoys\\decoy-credentials.txt",
+        "ProcessName": "C:\\Windows\\System32\\notepad.exe",
+        "AccessMask": "0x1",
+        "AccessList": "%%4416"
+      },
+      "expected_rule_ids": []
+    },
+    {
+      "id": "local-missing-accesslist",
+      "event": {
+        "_source": {
+          "product": "windows",
+          "service": "security"
+        },
+        "EventID": 4663,
+        "Computer": "LAB-FILE01.example.test",
+        "SubjectUserName": "lab-reader",
+        "ObjectType": "File",
+        "ObjectName": "C:\\SecurityLab\\Decoys\\decoy-credentials.txt",
+        "ProcessName": "C:\\Windows\\System32\\notepad.exe",
+        "AccessMask": "0x1",
+        "AccessList": null
+      },
+      "expected_rule_ids": []
+    },
+    {
+      "id": "local-handle-request-is-not-read",
+      "event": {
+        "_source": {
+          "product": "windows",
+          "service": "security"
+        },
+        "EventID": 4656,
+        "Computer": "LAB-FILE01.example.test",
+        "SubjectUserName": "lab-reader",
+        "ObjectType": "File",
+        "ObjectName": "C:\\SecurityLab\\Decoys\\decoy-credentials.txt",
+        "ProcessName": "C:\\Windows\\System32\\notepad.exe",
+        "AccessMask": "0x1",
+        "AccessList": "%%4416"
+      },
+      "expected_rule_ids": []
+    },
+    {
+      "id": "local-mixed-case",
+      "event": {
+        "_source": {
+          "product": "windows",
+          "service": "security"
+        },
+        "EventID": 4663,
+        "Computer": "LAB-FILE01.example.test",
+        "SubjectUserName": "lab-reader",
+        "ObjectType": "File",
+        "ObjectName": "c:\\securitylab\\decoys\\DECOY-CREDENTIALS.TXT",
+        "ProcessName": "C:\\Windows\\System32\\notepad.exe",
+        "AccessMask": "0x1",
+        "AccessList": "%%4416"
+      },
+      "expected_rule_ids": [
+        "119cf6b0-5069-48ac-a8d5-1dc32a9ada1c"
+      ]
+    },
+    {
+      "id": "powershell-direct-decoy-read",
+      "event": {
+        "_source": {
+          "product": "windows",
+          "service": "powershell"
+        },
+        "EventID": 4104,
+        "Computer": "LAB-WKS01.example.test",
+        "ScriptBlockId": "synthetic-scriptblock-01",
+        "ScriptBlockText": "Get-Content 'C:\\SecurityLab\\Decoys\\decoy-credentials.txt'"
+      },
+      "expected_rule_ids": [
+        "aa9564db-9c99-4ff2-a07e-75eab32a715a"
+      ]
+    },
+    {
+      "id": "powershell-dotnet-read",
+      "event": {
+        "_source": {
+          "product": "windows",
+          "service": "powershell"
+        },
+        "EventID": 4104,
+        "Computer": "LAB-WKS01.example.test",
+        "ScriptBlockId": "synthetic-scriptblock-01",
+        "ScriptBlockText": "[System.IO.File]::ReadAllText('C:\\SecurityLab\\Decoys\\decoy-credentials.txt')"
+      },
+      "expected_rule_ids": [
+        "aa9564db-9c99-4ff2-a07e-75eab32a715a"
+      ]
+    },
+    {
+      "id": "powershell-unrelated-read",
+      "event": {
+        "_source": {
+          "product": "windows",
+          "service": "powershell"
+        },
+        "EventID": 4104,
+        "Computer": "LAB-WKS01.example.test",
+        "ScriptBlockId": "synthetic-scriptblock-01",
+        "ScriptBlockText": "Get-Content C:\\Users\\Public\\notes.txt"
+      },
+      "expected_rule_ids": []
+    },
+    {
+      "id": "powershell-file-name-only",
+      "event": {
+        "_source": {
+          "product": "windows",
+          "service": "powershell"
+        },
+        "EventID": 4104,
+        "Computer": "LAB-WKS01.example.test",
+        "ScriptBlockId": "synthetic-scriptblock-01",
+        "ScriptBlockText": "Write-Output 'decoy-credentials.txt'"
+      },
+      "expected_rule_ids": []
+    },
+    {
+      "id": "powershell-non-scriptblock-event",
+      "event": {
+        "_source": {
+          "product": "windows",
+          "service": "powershell"
+        },
+        "EventID": 4103,
+        "Computer": "LAB-WKS01.example.test",
+        "ScriptBlockId": "synthetic-scriptblock-01",
+        "ScriptBlockText": "Get-Content 'C:\\SecurityLab\\Decoys\\decoy-credentials.txt'"
+      },
+      "expected_rule_ids": []
+    },
+    {
+      "id": "powershell-known-alias-blindspot",
+      "event": {
+        "_source": {
+          "product": "windows",
+          "service": "powershell"
+        },
+        "EventID": 4104,
+        "Computer": "LAB-WKS01.example.test",
+        "ScriptBlockId": "synthetic-scriptblock-01",
+        "ScriptBlockText": "gc 'C:\\SecurityLab\\Decoys\\decoy-credentials.txt'"
+      },
+      "expected_rule_ids": []
+    },
+    {
+      "id": "security-log-cleared",
+      "event": {
+        "_source": {
+          "product": "windows",
+          "service": "security"
+        },
+        "EventID": 1102,
+        "Computer": "LAB-FILE01.example.test",
+        "SubjectUserName": "lab-admin"
+      },
+      "expected_rule_ids": [
+        "1b274a7e-bb9f-43c5-b27c-3048cd645aa8"
+      ]
+    },
+    {
+      "id": "event-log-service-stopped",
+      "event": {
+        "_source": {
+          "product": "windows",
+          "service": "security"
+        },
+        "EventID": 1100
+      },
+      "expected_rule_ids": []
+    },
+    {
+      "id": "wrong-channel-log-clear",
+      "event": {
+        "_source": {
+          "product": "windows",
+          "service": "powershell"
+        },
+        "EventID": 1102
+      },
+      "expected_rule_ids": []
+    },
+    {
+      "id": "missing-source-context",
+      "event": {
+        "EventID": 1102
+      },
+      "expected_rule_ids": []
+    }
+  ]
+}

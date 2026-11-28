@@ -1,0 +1,283 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-11-28T02:38:10.834586+00:00",
+  "data_classification": "synthetic",
+  "validation_scope": "Offline Python Sigma subset evaluator; no Windows host or SIEM tested",
+  "summary": {
+    "rules": 4,
+    "cases": 30,
+    "passed": 30,
+    "failed": 0,
+    "rule_event_evaluations": 120
+  },
+  "fixtures_sha256": "1cb26c8c0355f0b9c4afb0338a62599b84952845356223a1888d31fc3c770664",
+  "rules": [
+    {
+      "id": "aa9564db-9c99-4ff2-a07e-75eab32a715a",
+      "title": "PowerShell Script Block Referencing a Lab Decoy Read",
+      "file": "win_powershell_decoy_read_command.yml",
+      "sha256": "f3b41dfd1ad83099109d999b0a43963e17c8f996733494b4bc922e69951e9aec",
+      "positive_cases": 2,
+      "negative_cases": 28,
+      "attack_tags": [
+        "attack.t1059.001",
+        "attack.t1552.001"
+      ]
+    },
+    {
+      "id": "1b274a7e-bb9f-43c5-b27c-3048cd645aa8",
+      "title": "Windows Security Audit Log Cleared",
+      "file": "win_security_audit_log_cleared.yml",
+      "sha256": "fecad8f3308cf97eaca8b68697957b165043f7453673d947c7fc6c6238215dd1",
+      "positive_cases": 1,
+      "negative_cases": 29,
+      "attack_tags": [
+        "attack.t1685.005"
+      ]
+    },
+    {
+      "id": "119cf6b0-5069-48ac-a8d5-1dc32a9ada1c",
+      "title": "Read Data Access to a Lab Decoy File",
+      "file": "win_security_decoy_file_read.yml",
+      "sha256": "ac9361b8a13e2615b83d65081dade10b12fd3f528f8e92ea42b494ceb609e773",
+      "positive_cases": 3,
+      "negative_cases": 27,
+      "attack_tags": [
+        "attack.t1552.001"
+      ]
+    },
+    {
+      "id": "c07ace24-4b81-49bf-954d-e17c47c61327",
+      "title": "Access Check Against a Registered Lab Decoy Share File",
+      "file": "win_security_decoy_share_access.yml",
+      "sha256": "0cf2a3078d87d05e33d239392b88cf67354ebcdba2addff2d4d1abb007f4e242",
+      "positive_cases": 4,
+      "negative_cases": 26,
+      "attack_tags": [
+        "attack.t1552.001"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "share-decoy-access",
+      "expected": [
+        "c07ace24-4b81-49bf-954d-e17c47c61327"
+      ],
+      "actual": [
+        "c07ace24-4b81-49bf-954d-e17c47c61327"
+      ],
+      "passed": true
+    },
+    {
+      "id": "share-second-decoy",
+      "expected": [
+        "c07ace24-4b81-49bf-954d-e17c47c61327"
+      ],
+      "actual": [
+        "c07ace24-4b81-49bf-954d-e17c47c61327"
+      ],
+      "passed": true
+    },
+    {
+      "id": "share-mixed-case",
+      "expected": [
+        "c07ace24-4b81-49bf-954d-e17c47c61327"
+      ],
+      "actual": [
+        "c07ace24-4b81-49bf-954d-e17c47c61327"
+      ],
+      "passed": true
+    },
+    {
+      "id": "share-unrelated-file",
+      "expected": [],
+      "actual": [],
+      "passed": true
+    },
+    {
+      "id": "share-same-name-other-share",
+      "expected": [],
+      "actual": [],
+      "passed": true
+    },
+    {
+      "id": "share-hidden-share",
+      "expected": [],
+      "actual": [],
+      "passed": true
+    },
+    {
+      "id": "share-decoy-name-substring",
+      "expected": [],
+      "actual": [],
+      "passed": true
+    },
+    {
+      "id": "share-wrong-event-type",
+      "expected": [],
+      "actual": [],
+      "passed": true
+    },
+    {
+      "id": "share-wrong-source",
+      "expected": [],
+      "actual": [],
+      "passed": true
+    },
+    {
+      "id": "share-attribute-only-is-still-access-check",
+      "expected": [
+        "c07ace24-4b81-49bf-954d-e17c47c61327"
+      ],
+      "actual": [
+        "c07ace24-4b81-49bf-954d-e17c47c61327"
+      ],
+      "passed": true
+    },
+    {
+      "id": "share-nested-decoy-not-in-inventory",
+      "expected": [],
+      "actual": [],
+      "passed": true
+    },
+    {
+      "id": "local-read-data",
+      "expected": [
+        "119cf6b0-5069-48ac-a8d5-1dc32a9ada1c"
+      ],
+      "actual": [
+        "119cf6b0-5069-48ac-a8d5-1dc32a9ada1c"
+      ],
+      "passed": true
+    },
+    {
+      "id": "local-compound-read-mask",
+      "expected": [
+        "119cf6b0-5069-48ac-a8d5-1dc32a9ada1c"
+      ],
+      "actual": [
+        "119cf6b0-5069-48ac-a8d5-1dc32a9ada1c"
+      ],
+      "passed": true
+    },
+    {
+      "id": "local-write-only",
+      "expected": [],
+      "actual": [],
+      "passed": true
+    },
+    {
+      "id": "local-attribute-only",
+      "expected": [],
+      "actual": [],
+      "passed": true
+    },
+    {
+      "id": "local-unrelated-file",
+      "expected": [],
+      "actual": [],
+      "passed": true
+    },
+    {
+      "id": "local-key-is-not-file",
+      "expected": [],
+      "actual": [],
+      "passed": true
+    },
+    {
+      "id": "local-missing-accesslist",
+      "expected": [],
+      "actual": [],
+      "passed": true
+    },
+    {
+      "id": "local-handle-request-is-not-read",
+      "expected": [],
+      "actual": [],
+      "passed": true
+    },
+    {
+      "id": "local-mixed-case",
+      "expected": [
+        "119cf6b0-5069-48ac-a8d5-1dc32a9ada1c"
+      ],
+      "actual": [
+        "119cf6b0-5069-48ac-a8d5-1dc32a9ada1c"
+      ],
+      "passed": true
+    },
+    {
+      "id": "powershell-direct-decoy-read",
+      "expected": [
+        "aa9564db-9c99-4ff2-a07e-75eab32a715a"
+      ],
+      "actual": [
+        "aa9564db-9c99-4ff2-a07e-75eab32a715a"
+      ],
+      "passed": true
+    },
+    {
+      "id": "powershell-dotnet-read",
+      "expected": [
+        "aa9564db-9c99-4ff2-a07e-75eab32a715a"
+      ],
+      "actual": [
+        "aa9564db-9c99-4ff2-a07e-75eab32a715a"
+      ],
+      "passed": true
+    },
+    {
+      "id": "powershell-unrelated-read",
+      "expected": [],
+      "actual": [],
+      "passed": true
+    },
+    {
+      "id": "powershell-file-name-only",
+      "expected": [],
+      "actual": [],
+      "passed": true
+    },
+    {
+      "id": "powershell-non-scriptblock-event",
+      "expected": [],
+      "actual": [],
+      "passed": true
+    },
+    {
+      "id": "powershell-known-alias-blindspot",
+      "expected": [],
+      "actual": [],
+      "passed": true
+    },
+    {
+      "id": "security-log-cleared",
+      "expected": [
+        "1b274a7e-bb9f-43c5-b27c-3048cd645aa8"
+      ],
+      "actual": [
+        "1b274a7e-bb9f-43c5-b27c-3048cd645aa8"
+      ],
+      "passed": true
+    },
+    {
+      "id": "event-log-service-stopped",
+      "expected": [],
+      "actual": [],
+      "passed": true
+    },
+    {
+      "id": "wrong-channel-log-clear",
+      "expected": [],
+      "actual": [],
+      "passed": true
+    },
+    {
+      "id": "missing-source-context",
+      "expected": [],
+      "actual": [],
+      "passed": true
+    }
+  ]
+}

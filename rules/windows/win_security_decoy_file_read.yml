@@ -1,0 +1,37 @@
+title: Read Data Access to a Lab Decoy File
+id: '119cf6b0-5069-48ac-a8d5-1dc32a9ada1c'
+status: experimental
+description: >-
+    Detects successful use of ReadData on an exact synthetic decoy path using
+    the raw Windows XML AccessList resource token. Compound AccessMask values
+    are supported because the rule does not compare the mask to 0x1. Requires
+    Audit File System success auditing and a ReadData SACL on the object.
+references:
+    - 'https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4663'
+author: FenceSecurity
+date: '2026-11-27'
+tags:
+    - attack.credential_access
+    - attack.t1552.001
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 4663
+        ObjectType: 'File'
+        ObjectName:
+            - 'C:\SecurityLab\Decoys\decoy-credentials.txt'
+            - 'C:\SecurityLab\Decoys\decoy-recovery-codes.txt'
+        AccessList|contains: '%%4416'
+    condition: selection
+fields:
+    - Computer
+    - SubjectUserName
+    - SubjectLogonId
+    - ObjectName
+    - ProcessName
+    - AccessMask
+falsepositives:
+    - Approved validation exercises and legitimate scanners reading the decoy.
+level: high

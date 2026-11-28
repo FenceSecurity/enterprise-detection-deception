@@ -1,0 +1,4 @@
+# Initially manages zero rules. Keep this false until mapping and testing are complete.
+enable_rules = false
+reviewed_rules = {}
+# See README.md for the input contract and verified provider documentation.

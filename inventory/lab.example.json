@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "deploymentId": "d680f4d6-9d53-4ecd-9052-176b85393ea8",
+  "targets": [
+    {
+      "computerName": "LAB-FILE01",
+      "approved": false,
+      "rootPath": "C:\\SecurityLab\\Decoys",
+      "shareName": "SecurityLab",
+      "decoys": [
+        {"id": "credential-file", "fileName": "decoy-credentials.txt"},
+        {"id": "recovery-file", "fileName": "decoy-recovery-codes.txt"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System>
+    <Provider Name="Microsoft-Windows-Security-Auditing" />
+    <EventID>4663</EventID><Channel>Security</Channel><Computer>LAB-FILE01.example.test</Computer>
+  </System>
+  <EventData>
+    <Data Name="SubjectUserName">lab-reader</Data>
+    <Data Name="ObjectType">File</Data>
+    <Data Name="ObjectName">C:\SecurityLab\Decoys\decoy-credentials.txt</Data>
+    <Data Name="AccessList">%%1541 %%4416 %%4423</Data>
+    <Data Name="AccessMask">0x100081</Data>
+    <Data Name="ProcessName">C:\Windows\System32\notepad.exe</Data>
+  </EventData>
+</Event>
