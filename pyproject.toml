@@ -7,7 +7,7 @@ name = "fencesecurity-detection-lab"
 version = "0.1.0"
 description = "Offline Sigma regression lab and Windows decoy deployment tooling"
 requires-python = ">=3.11"
-dependencies = ["PyYAML==6.0.3"]
+dependencies = ["PyYAML==6.0.4"]
 
 [project.scripts]
 detection-lab = "detection_lab.__main__:main"
