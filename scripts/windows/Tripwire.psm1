@@ -147,7 +147,12 @@ function Write-TripwireManifest {
         $stream = [IO.File]::Open($temp, [IO.FileMode]::CreateNew, [IO.FileAccess]::Write, [IO.FileShare]::None)
         try { $stream.Write($bytes, 0, $bytes.Length); $stream.Flush($true) } finally { $stream.Dispose() }
         Assert-SafeLocalPath -Path $Context.ManifestPath | Out-Null
-        if (Test-Path -LiteralPath $Context.ManifestPath) { [IO.File]::Replace($temp, $Context.ManifestPath, $null) }
+        if (Test-Path -LiteralPath $Context.ManifestPath) {
+            # Windows PowerShell converts $null to an empty string for this .NET
+            # string parameter; NullString passes the actual null required for
+            # an atomic replacement without a backup filename.
+            [IO.File]::Replace($temp, $Context.ManifestPath, [System.Management.Automation.Language.NullString]::Value)
+        }
         else { [IO.File]::Move($temp, $Context.ManifestPath) }
     }
     finally { if (Test-Path -LiteralPath $temp) { [IO.File]::Delete($temp) } }

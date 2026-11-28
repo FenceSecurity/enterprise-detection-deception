@@ -29,6 +29,9 @@ try {
     Assert-True (-not (Test-Path -LiteralPath $file)) '-WhatIf wrote a decoy.'
     & $script -InventoryPath $inventoryPath -StateDirectory $state -Mode Install -Apply -Confirm:$false | Out-Null
     Assert-True (Test-Path -LiteralPath $file) 'Install did not create the decoy.'
+    $manifestPath = Join-Path $state ($deploymentId + '.json')
+    $manifest = Get-Content -LiteralPath $manifestPath -Raw -Encoding UTF8 | ConvertFrom-Json
+    Assert-True ($manifest.state -eq 'Installed') 'Atomic manifest replacement did not finalize installation.'
     $originalBytes = [IO.File]::ReadAllBytes($file)
     $hash = (Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash
     & $script -InventoryPath $inventoryPath -StateDirectory $state -Mode Install -Apply -Confirm:$false | Out-Null
@@ -40,6 +43,8 @@ try {
     [IO.File]::WriteAllBytes($file, $originalBytes)
     & $script -InventoryPath $inventoryPath -StateDirectory $state -Mode Rollback -Apply -Confirm:$false | Out-Null
     Assert-True (-not (Test-Path -LiteralPath $file)) 'Rollback failed to remove owned decoy.'
+    $manifest = Get-Content -LiteralPath $manifestPath -Raw -Encoding UTF8 | ConvertFrom-Json
+    Assert-True ($manifest.state -eq 'Removed') 'Atomic manifest replacement did not finalize removal.'
     & $script -InventoryPath $inventoryPath -StateDirectory $state -Mode Rollback -Apply -Confirm:$false | Out-Null
     [IO.File]::WriteAllText($file, 'Unmanaged pre-existing business file')
     Expect-Throw { & $script -InventoryPath $inventoryPath -StateDirectory $state -Mode Install -Apply -Confirm:$false }
